@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from agents.orchestrator import Orchestrator
+from agents.langgraph_orchestrator import LangGraphOrchestrator
+
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -10,7 +12,7 @@ app = FastAPI(
 )
 
 # Initialize the Brain (Orchestrator)
-orchestrator = Orchestrator()
+orchestrator = LangGraphOrchestrator()
 
 # Define the data structure for incoming requests
 class ChatRequest(BaseModel):
@@ -27,7 +29,15 @@ def chat(request: ChatRequest):
     Main entry point for user messages.
     Routes input through the LangGraph Orchestrator.
     """
-    user_message = request.message
+    try:
+        # The Orchestrator decides which agent (Symptom, Doctor, etc.) handles this
+        response = orchestrator.run(request.message)
+    except:
+        response = "Error occurred."
+
+    return {"response": response}
+
+'''    user_message = request.message
 
     # The Orchestrator decides which agent (Symptom, Doctor, etc.) handles this
     response = orchestrator.route(user_message)
@@ -36,3 +46,4 @@ def chat(request: ChatRequest):
         "user_input": user_message,
         "response": response
     }
+'''
