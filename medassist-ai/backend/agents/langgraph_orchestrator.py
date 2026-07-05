@@ -59,7 +59,24 @@ Message: "{message}"
 
 Return only one word.
 """
-        intent = call_llm(prompt).strip().lower()
+        raw_intent = call_llm(prompt).strip()
+
+        # Accept only one of the valid intents, otherwise fallback to general.
+        valid_intents = {
+            "symptoms",
+            "find_doctor",
+            "schemes",
+            "medicine",
+            "first_aid",
+            "emergency",
+            "report",
+            "general",
+        }
+
+        intent = raw_intent.split()[0].lower() if raw_intent else ""
+        if intent not in valid_intents:
+            intent = "general"
+
         state["intent"] = intent
         return state
 

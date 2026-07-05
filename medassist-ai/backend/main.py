@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from agents.orchestrator import Orchestrator
 from agents.langgraph_orchestrator import LangGraphOrchestrator
+import traceback
 
 
 # Initialize FastAPI app
@@ -32,8 +33,9 @@ def chat(request: ChatRequest):
     try:
         # The Orchestrator decides which agent (Symptom, Doctor, etc.) handles this
         response = orchestrator.run(request.message)
-    except:
-        response = "Error occurred."
+    except Exception as e:
+        tb = traceback.format_exc()
+        response = f"Error: {e}\n{tb}"
 
     return {"response": response}
 

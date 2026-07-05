@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*~
+.Python
+env/
+venv/
+.venv/
+backend/.venv/
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+medassist-ai/backend/.env
+
+# Python packaging
+pip-wheel-metadata/
